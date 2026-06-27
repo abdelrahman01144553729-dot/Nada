@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى ندى ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ffc3d8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+width:90%;
+max-width:700px;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px rgba(0,0,0,.25);
+z-index:2;
+}
+
+h1{
+color:#ff2d75;
+font-size:38px;
+margin-bottom:10px;
+}
+
+h3{
+color:#777;
+margin-bottom:25px;
+}
+
+#text{
+font-size:22px;
+line-height:2;
+color:#444;
+min-height:280px;
+white-space:pre-wrap;
+}
+
+button{
+margin-top:25px;
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff2d75;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff005d;
+}
+
+.heart{
+position:absolute;
+top:-30px;
+font-size:22px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>إلى ندى ❤️</h1>
+
+<h3>من عبدالرحمن</h3>
+
+<div id="text"></div>
+
+<button onclick="alert('أتمنى تديني فرصة أصلح كل حاجة ❤️')">
+تسامحيني؟ 🌹
+</button>
+
+</div>
+
+<script>
+
+const message=`
+
+يا ندى...
+
+أنا عارف إني غلطت...
+
+وعارف إني ظلمتك...
+
+ومش هحاول أبرر أي حاجة.
+
+كل اللي أقدر أقوله...
+
+إني آسف من كل قلبي.
+
+إنتِ إنسانة غالية عندي،
+وزعلك آخر حاجة كنت أتمنى أشوفها.
+
+وأهم حاجة دلوقتي...
+
+تركزي في امتحانك،
+وربنا يوفقك،
+ويفرح قلبك بالنجاح.
+
+وبعد ما تخلصي...
+
+أتمنى تديني فرصة أصلح كل حاجة.
+
+❤️
+
+عبدالرحمن
+
+`;
+
+let i=0;
+
+function writeText(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(writeText,45);
+
+}
+
+}
+
+writeText();
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},7000);
+
+},250);
+
+</script>
+
+</body>
+
+</html>
